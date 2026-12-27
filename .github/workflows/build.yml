@@ -9,6 +9,7 @@ jobs:
         with: { distribution: temurin, java-version: 17 }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.7' }
-      - run: gradle assembleDebug
+      - run: unzip -o ApkCloner.zip
+      - run: gradle -p ApkCloner assembleDebug
       - uses: actions/upload-artifact@v4
-        with: { name: apk-cloner, path: app/build/outputs/apk/debug/app-debug.apk }
+        with: { name: apk-cloner, path: ApkCloner/app/build/outputs/apk/debug/app-debug.apk }
